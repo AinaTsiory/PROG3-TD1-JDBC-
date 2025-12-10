@@ -9,7 +9,7 @@ public class DataRetriever {
     //1
     public List<Category> getAllCategories() {
         List<Category> list = new ArrayList<>();
-        String sql = "select id , name from product_category";
+        String sql = "SELECT id , name FROM product_category";
 
         try(Connection conn = db.getDBConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -27,11 +27,13 @@ public class DataRetriever {
         List<Product> list = new ArrayList<>();
         int offset = (page - 1) *  size;
 
-        String sql = """select id ,name ,price,creation_datetime 
-                from product
-                order by id
-                limit ? offset ?
-                """;
+        String sql = """ 
+                SELECT id ,name ,price,creation_datetime\s
+                FROM product
+                ORDER BY id
+                LIMIT ? OFFSET ?
+                    """;
+
 
         try (Connection conn  = db.getDBConnection();
             PreparedStatement ps = conn.prepareStatement(sql)){
