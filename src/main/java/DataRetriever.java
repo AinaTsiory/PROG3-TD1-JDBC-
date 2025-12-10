@@ -44,7 +44,7 @@ public class DataRetriever {
                         rs.getInt("id"),
                         rs.getString("name"),
                         rs.getDouble("price"),
-                        rs.getTimestamp(("creation_datetime").toInstant())
+                        rs.getTimestamp("creation_datetime").toInstant()
                         ));
             }
         } catch (Exception e)
